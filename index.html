@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сёрчь — прямой контакт собственника</title>
+<meta name="description" content="Поисковик прямых собственников недвижимости для риелторов Санкт-Петербурга. Задай район, цену и площадь — получи объект от владельца и его прямой номер.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter Tight',system-ui,-apple-system,sans-serif;background:#f9f9f9;color:#1e1e1e;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  p{text-wrap:pretty;}
+  a{color:#fa3433;text-decoration:none;}
+  a:hover{color:#d21f1e;}
+  ::selection{background:#fa3433;color:#fff;}
+  button{font-family:inherit;}
+  .sc-rail{scrollbar-width:none;-ms-overflow-style:none;}
+  .sc-rail::-webkit-scrollbar{display:none;}
+  @keyframes scshimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  .nav-desktop{display:flex;}
+  .nav-burger{display:none;}
+  #menu-panel{display:none;}
+  @media (max-width:820px){
+    .nav-desktop{display:none!important;}
+    .nav-burger{display:inline-flex!important;}
+  }
+  @media (min-width:821px){
+    #menu-panel{display:none!important;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div id="dc-root" style="position:relative;overflow-x:hidden;background:#f9f9f9;">
+
+  <!-- ===== NAV ===== -->
+  <header style="position:fixed;top:0;left:0;right:0;height:64px;z-index:80;background:rgba(249,249,249,0.82);backdrop-filter:saturate(1.1) blur(14px);-webkit-backdrop-filter:saturate(1.1) blur(14px);border-bottom:1px solid #e7e5e0;">
+    <div style="max-width:1200px;margin:0 auto;height:100%;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="#top" data-close-menu style="display:inline-flex;align-items:center;gap:9px;color:#1e1e1e;font-weight:600;font-size:20px;letter-spacing:-0.02em;flex:0 0 auto;">Сёрчь<span style="width:8px;height:8px;border-radius:2px;background:#fa3433;display:inline-block;transform:translateY(1px);"></span></a>
+      <nav class="nav-desktop" style="flex:1;min-width:0;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);font-size:14.5px;font-weight:500;white-space:nowrap;">
+        <a href="#how" style="color:#57544f;" style-hover="color:#1e1e1e;">Как это работает</a>
+        <a href="#objects" style="color:#57544f;" style-hover="color:#1e1e1e;">Объекты</a>
+        <a href="#features" style="color:#57544f;" style-hover="color:#1e1e1e;">Возможности</a>
+        <a href="#pricing" style="color:#57544f;" style-hover="color:#1e1e1e;">Тарифы</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto;">
+        <a href="#pricing" data-close-menu style="background:#fa3433;color:#fff;font-size:14.5px;font-weight:600;padding:10px 18px;border-radius:999px;transition:background .2s;" style-hover="background:#d21f1e;color:#fff;">Начать</a>
+        <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false" style="width:42px;height:42px;border:1px solid #e7e5e0;background:#fff;color:#1e1e1e;border-radius:12px;font-size:18px;line-height:1;cursor:pointer;align-items:center;justify-content:center;">☰</button>
+      </div>
+    </div>
+  </header>
+  <div id="menu-panel" style="position:fixed;top:64px;left:0;right:0;z-index:79;background:#f9f9f9;border-bottom:1px solid #e7e5e0;box-shadow:0 24px 40px -30px rgba(30,30,30,0.35);">
+    <nav style="max-width:1200px;margin:0 auto;padding:12px clamp(20px,5vw,48px) 22px;display:flex;flex-direction:column;">
+      <a href="#how" data-close-menu style="color:#1e1e1e;font-size:19px;font-weight:600;letter-spacing:-0.01em;padding:15px 0;border-bottom:1px solid #e7e5e0;" style-hover="color:#fa3433;">Как это работает</a>
+      <a href="#objects" data-close-menu style="color:#1e1e1e;font-size:19px;font-weight:600;letter-spacing:-0.01em;padding:15px 0;border-bottom:1px solid #e7e5e0;" style-hover="color:#fa3433;">Объекты</a>
+      <a href="#features" data-close-menu style="color:#1e1e1e;font-size:19px;font-weight:600;letter-spacing:-0.01em;padding:15px 0;border-bottom:1px solid #e7e5e0;" style-hover="color:#fa3433;">Возможности</a>
+      <a href="#pricing" data-close-menu style="color:#1e1e1e;font-size:19px;font-weight:600;letter-spacing:-0.01em;padding:15px 0;" style-hover="color:#fa3433;">Тарифы</a>
+    </nav>
+  </div>
+
+  <main id="top" style="position:relative;z-index:1;">
+
+    <!-- ===== HERO (CENTERED) ===== -->
+    <section style="padding-top:clamp(112px,15vw,160px);padding-bottom:clamp(56px,8vw,96px);text-align:center;">
+      <div style="max-width:1000px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <p style="display:inline-flex;align-items:center;gap:9px;margin:0 0 26px;font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;" data-reveal><span style="width:6px;height:6px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Поисковик собственников · Санкт-Петербург</p>
+        <h1 style="margin:0 auto;max-width:16ch;font-size:clamp(42px,7vw,92px);font-weight:600;letter-spacing:-0.035em;line-height:0.95;" data-reveal>Прямой контакт <span style="color:#fa3433;">собственника</span></h1>
+        <p style="margin:26px auto 0;max-width:46ch;font-size:clamp(17px,2vw,22px);font-weight:500;line-height:1.5;color:#57544f;" data-reveal>Задай район, цену и площадь — за 2–3 секунды получи объект от реального владельца и его прямой номер. Без агентов, которые звонят по твоему же объявлению.</p>
+        <div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;" data-reveal>
+          <a href="#pricing" style="background:#fa3433;color:#fff;font-size:16px;font-weight:600;padding:15px 28px;border-radius:999px;transition:background .2s;" style-hover="background:#d21f1e;color:#fff;">Начать бесплатно</a>
+          <a href="#how" style="border:1px solid #1e1e1e;color:#1e1e1e;font-size:16px;font-weight:600;padding:15px 28px;border-radius:999px;transition:all .2s;" style-hover="background:#1e1e1e;color:#fff;">Как это работает</a>
+        </div>
+        <p style="margin:18px 0 0;font-size:13.5px;font-weight:500;color:#8f8b84;" data-reveal>Первые 5 контактов бесплатно · без карты</p>
+      </div>
+
+      <!-- centered interactive phone -->
+      <div style="margin-top:clamp(48px,7vw,80px);display:flex;justify-content:center;padding-left:20px;padding-right:20px;position:relative;" data-reveal data-reveal-delay="120">
+        <div style="position:absolute;top:6%;left:50%;transform:translateX(-50%);width:min(560px,86vw);height:70%;background:radial-gradient(closest-side,rgba(250,52,51,0.07),rgba(250,52,51,0));pointer-events:none;"></div>
+        <div style="width:344px;max-width:100%;background:#1e1e1e;border-radius:46px;padding:11px;box-shadow:0 2px 6px rgba(30,30,30,0.1),0 50px 100px -44px rgba(30,30,30,0.55);position:relative;">
+          <div style="background:#f9f9f9;border-radius:36px;overflow:hidden;position:relative;text-align:left;">
+            <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:relative;">
+              <span style="font-size:14px;font-weight:600;letter-spacing:-0.01em;">9:41</span>
+              <div style="position:absolute;left:50%;top:11px;transform:translateX(-50%);width:86px;height:24px;background:#1e1e1e;border-radius:999px;"></div>
+              <span style="display:inline-flex;align-items:center;gap:5px;">
+                <svg width="17" height="12" viewBox="0 0 17 12" fill="#1e1e1e"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1" opacity="0.35"></rect></svg>
+                <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="#1e1e1e" opacity="0.5"></rect><rect x="2.5" y="2.5" width="16" height="8" rx="2" fill="#1e1e1e"></rect><rect x="24" y="4" width="2" height="5" rx="1" fill="#1e1e1e" opacity="0.5"></rect></svg>
+              </span>
+            </div>
+            <div style="padding:8px 18px 12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <span style="display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:19px;letter-spacing:-0.02em;">Сёрчь<span style="width:7px;height:7px;border-radius:2px;background:#fa3433;display:inline-block;"></span></span>
+                <span style="width:32px;height:32px;border-radius:999px;background:#e7e5e0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#57544f;">СП</span>
+              </div>
+              <div style="display:flex;background:#f2f1ee;border-radius:12px;padding:3px;margin-bottom:12px;">
+                <button id="btn-buy" style="flex:1;border:0;background:#fff;color:#1e1e1e;font-size:14px;font-weight:600;padding:9px;border-radius:10px;cursor:pointer;transition:all .18s;box-shadow:0 1px 3px rgba(30,30,30,0.12);">Купить</button>
+                <button id="btn-rent" style="flex:1;border:0;background:transparent;color:#8f8b84;font-size:14px;font-weight:600;padding:9px;border-radius:10px;cursor:pointer;transition:all .18s;box-shadow:none;">Снять</button>
+              </div>
+              <div style="background:#fff;border:1px solid #e7e5e0;border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8f8b84" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+                <span id="sc-district" style="flex:1;font-size:14.5px;font-weight:500;color:#57544f;">Все районы</span>
+                <span style="font-size:12.5px;font-weight:600;color:#fa3433;">Фильтры</span>
+              </div>
+              <div id="sc-chips" style="display:flex;gap:7px;overflow:hidden;"></div>
+            </div>
+            <div style="padding:0 18px 8px;display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:13.5px;font-weight:600;"><span id="sc-count" style="font-size:16px;">247</span> <span style="color:#8f8b84;font-weight:500;">объектов</span></span>
+              <span id="sc-elapsed" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#57544f;background:#f2f1ee;padding:4px 9px;border-radius:999px;"><span style="width:5px;height:5px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Найдено за 2,3 с</span>
+            </div>
+            <div style="padding:2px 18px 20px;height:360px;overflow:hidden;position:relative;">
+              <div id="sc-shimmer" style="display:none;flex-direction:column;gap:12px;">
+                <div style="height:118px;border-radius:18px;background:linear-gradient(90deg,#f2f1ee 25%,#e9e7e2 37%,#f2f1ee 63%);background-size:200% 100%;animation:scshimmer 1.3s infinite;"></div>
+                <div style="height:118px;border-radius:18px;background:linear-gradient(90deg,#f2f1ee 25%,#e9e7e2 37%,#f2f1ee 63%);background-size:200% 100%;animation:scshimmer 1.3s infinite;"></div>
+                <div style="height:118px;border-radius:18px;background:linear-gradient(90deg,#f2f1ee 25%,#e9e7e2 37%,#f2f1ee 63%);background-size:200% 100%;animation:scshimmer 1.3s infinite;"></div>
+              </div>
+              <div id="sc-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(to top,#f9f9f9,rgba(249,249,249,0));pointer-events:none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FULL-BLEED STAT (RED, LEFT / EDITORIAL) ===== -->
+    <section style="background:#fa3433;color:#fff;padding-top:clamp(72px,10vw,128px);padding-bottom:clamp(72px,10vw,128px);" data-reveal>
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <p style="margin:0 0 clamp(20px,3vw,32px);font-size:12.5px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.72);">Что это меняет</p>
+        <div style="display:flex;align-items:flex-start;gap:clamp(16px,3vw,44px);flex-wrap:wrap;">
+          <div style="font-size:clamp(120px,20vw,240px);font-weight:600;letter-spacing:-0.05em;line-height:0.82;">0</div>
+          <div style="flex:1 1 320px;min-width:280px;padding-top:clamp(6px,1vw,14px);">
+            <div style="font-size:clamp(28px,4.4vw,56px);font-weight:600;letter-spacing:-0.03em;line-height:1.0;max-width:15ch;">посредников между тобой и владельцем</div>
+            <p style="margin:clamp(20px,3vw,30px) 0 0;max-width:38ch;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.5;color:rgba(255,255,255,0.86);">Восемь из десяти объявлений о продаже размещают агенты, а не собственники. «Сёрчь» показывает только оставшихся — и сразу их прямой номер.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== HOW IT WORKS (INTERACTIVE STEPS) ===== -->
+    <section id="how" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <p style="margin:0 0 14px;font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;" data-reveal>Процесс</p>
+        <h2 style="margin:0 0 clamp(36px,5vw,56px);max-width:20ch;font-size:clamp(28px,4.4vw,52px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;" data-reveal>Четыре шага до звонка собственнику</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,60px);align-items:flex-start;">
+          <div style="flex:1 1 220px;position:sticky;top:88px;align-self:flex-start;">
+            <div id="step-index"></div>
+          </div>
+          <div style="flex:3 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px;">
+            <div data-step="0" data-reveal style="background:#f2f1ee;border-radius:34px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(20px,3vw,36px);align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">Шаг 01</div>
+                <h3 style="margin:12px 0 10px;font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-0.015em;">Задай параметры</h3>
+                <p style="margin:0;max-width:32ch;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Район, цена, площадь, число комнат. Купить или снять — на выбор. Всё в один экран.</p>
+              </div>
+              <div style="display:flex;justify-content:center;">
+                <div style="width:100%;max-width:300px;background:#fff;border:1px solid #e7e5e0;border-radius:20px;padding:18px;">
+                  <div style="display:flex;background:#f2f1ee;border-radius:11px;padding:3px;margin-bottom:13px;"><span style="flex:1;text-align:center;background:#fff;color:#1e1e1e;font-size:13px;font-weight:600;padding:8px;border-radius:9px;box-shadow:0 1px 3px rgba(30,30,30,0.1);">Купить</span><span style="flex:1;text-align:center;color:#8f8b84;font-size:13px;font-weight:600;padding:8px;">Снять</span></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                    <span style="background:#1e1e1e;color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;">Петроградский</span>
+                    <span style="background:#f2f1ee;color:#57544f;font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;">до 18 млн</span>
+                    <span style="background:#f2f1ee;color:#57544f;font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;">2-комн</span>
+                    <span style="background:#f2f1ee;color:#57544f;font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;">от 50 м²</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div data-step="1" data-reveal style="background:#f2f1ee;border-radius:34px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(20px,3vw,36px);align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">Шаг 02</div>
+                <h3 style="margin:12px 0 10px;font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-0.015em;">Получи объекты за 2–3 с</h3>
+                <p style="margin:0;max-width:32ch;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Алгоритм отсеивает агентов и дубли — в выдаче только живые собственники.</p>
+              </div>
+              <div style="display:flex;justify-content:center;">
+                <div style="width:100%;max-width:300px;display:flex;flex-direction:column;gap:11px;">
+                  <div style="background:#fff;border:1px solid #e7e5e0;border-radius:16px;padding:14px;"><div style="display:flex;gap:6px;margin-bottom:8px;"><span style="background:#1e1e1e;color:#fff;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:999px;">Собственник</span><span style="background:#fa3433;color:#fff;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:999px;">−12%</span></div><div style="font-size:19px;font-weight:600;letter-spacing:-0.02em;">15,9 млн ₽</div><div style="margin-top:4px;font-size:12.5px;font-weight:500;color:#57544f;">2-комн · 58 м² · Петроградская</div></div>
+                  <div style="background:#fff;border:1px solid #e7e5e0;border-radius:16px;padding:14px;"><div style="display:flex;gap:6px;margin-bottom:8px;"><span style="background:#1e1e1e;color:#fff;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:999px;">Собственник</span><span style="background:#fa3433;color:#fff;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:999px;">−8%</span></div><div style="font-size:19px;font-weight:600;letter-spacing:-0.02em;">9,4 млн ₽</div><div style="margin-top:4px;font-size:12.5px;font-weight:500;color:#57544f;">1-комн · 38 м² · Василеостровская</div></div>
+                </div>
+              </div>
+            </div>
+            <div data-step="2" data-reveal style="background:#f2f1ee;border-radius:34px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(20px,3vw,36px);align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">Шаг 03</div>
+                <h3 style="margin:12px 0 10px;font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-0.015em;">Открой прямой номер</h3>
+                <p style="margin:0;max-width:32ch;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Один тап — 199 ₽ — и телефон владельца у тебя. Платишь только за нужные контакты.</p>
+              </div>
+              <div style="display:flex;justify-content:center;">
+                <div style="width:100%;max-width:300px;background:#fff;border:1px solid #e7e5e0;border-radius:20px;padding:20px;">
+                  <div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;">15,9 млн ₽</div>
+                  <div style="margin-top:5px;font-size:13px;font-weight:500;color:#57544f;">2-комн · 58 м² · Петроградская</div>
+                  <div style="height:1px;background:#e7e5e0;margin:14px 0;"></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;"><span style="font-size:13px;font-weight:500;color:#8f8b84;">Телефон</span><span style="font-size:14.5px;font-weight:600;filter:blur(4px);user-select:none;">+7 921 508 44 12</span></div>
+                  <button style="width:100%;border:0;background:#fa3433;color:#fff;font-size:14px;font-weight:600;padding:13px;border-radius:12px;cursor:pointer;">Показать номер · 199 ₽</button>
+                </div>
+              </div>
+            </div>
+            <div data-step="3" data-reveal style="background:#f2f1ee;border-radius:34px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(20px,3vw,36px);align-items:center;">
+              <div>
+                <div style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">Шаг 04</div>
+                <h3 style="margin:12px 0 10px;font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-0.015em;">Звони владельцу напрямую</h3>
+                <p style="margin:0;max-width:32ch;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Договаривайся о показе без посредника. Вся комиссия остаётся тебе.</p>
+              </div>
+              <div style="display:flex;justify-content:center;">
+                <div style="width:100%;max-width:300px;background:#fff;border:1px solid #e7e5e0;border-radius:20px;padding:24px 20px;text-align:center;">
+                  <div style="width:58px;height:58px;border-radius:999px;background:#f2f1ee;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#57544f;">АВ</div>
+                  <div style="font-size:16px;font-weight:600;">Анна В. · собственник</div>
+                  <div style="margin-top:3px;font-size:17px;font-weight:600;letter-spacing:0.02em;font-variant-numeric:tabular-nums;">+7 921 508-44-12</div>
+                  <button style="margin-top:15px;width:100%;border:0;background:#1e1e1e;color:#fff;font-size:14px;font-weight:600;padding:13px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1l-2.2 2.2Z"></path></svg>Позвонить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OBJECTS RAIL ===== -->
+    <section id="objects" style="background:#f2f1ee;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;overflow:hidden;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <p style="margin:0 0 14px;font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;" data-reveal>Живые объекты</p>
+        <h2 style="margin:0;max-width:20ch;font-size:clamp(28px,4.4vw,52px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;" data-reveal>Собственники, которые ищут покупателя прямо сейчас</h2>
+        <p style="margin:18px 0 0;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Реальные объекты из выдачи «Сёрчь» по СПб. Нажми «Показать номер» — и звони владельцу.</p>
+      </div>
+      <div class="sc-rail" style="margin-top:clamp(36px,5vw,52px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(clamp(20px,5vw,48px),calc((100vw - 1200px) / 2 + clamp(20px,5vw,48px)));" data-reveal data-reveal-delay="80">
+        <div id="rail-list" style="display:flex;gap:20px;padding-left:max(clamp(20px,5vw,48px),calc((100vw - 1200px) / 2 + clamp(20px,5vw,48px)));padding-right:clamp(20px,5vw,48px);width:max-content;"></div>
+      </div>
+    </section>
+    <!-- ===== FEATURES (BENTO) ===== -->
+    <section id="features" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="max-width:680px;margin:0 0 clamp(40px,5vw,56px);">
+          <p style="margin:0 0 14px;font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;" data-reveal>Возможности</p>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,52px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;" data-reveal>Заточено под одну задачу</h2>
+          <p style="margin:16px 0 0;max-width:50ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Инструмент холодного поиска — найти собственника раньше конкурентов. Ничего лишнего.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:24px;" data-reveal>
+          <div style="grid-column:span 4;background:#1e1e1e;color:#fff;border-radius:28px;padding:clamp(26px,3.5vw,40px);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;">
+            <h3 style="margin:0;font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-0.02em;max-width:18ch;">Фильтр агентов, которого нет на классифайдах</h3>
+            <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;">
+              <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.5);font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;text-decoration:line-through;">Агентства</span>
+              <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.5);font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;text-decoration:line-through;">Дубли объявлений</span>
+              <span style="display:inline-flex;align-items:center;gap:7px;background:#fa3433;color:#fff;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;"><span style="width:5px;height:5px;border-radius:999px;background:#fff;display:inline-block;"></span>Собственники</span>
+            </div>
+          </div>
+          <div style="grid-column:span 2;background:#fff;border:1px solid #e7e5e0;border-radius:28px;padding:clamp(24px,3vw,34px);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="font-size:clamp(42px,5vw,64px);font-weight:600;letter-spacing:-0.03em;color:#fa3433;line-height:1;">−12%</div>
+            <div><h3 style="margin:0 0 6px;font-size:19px;font-weight:600;">Ниже рынка</h3><p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:#57544f;">Среднее отклонение цены объектов от собственников по СПб.</p></div>
+          </div>
+          <div style="grid-column:span 2;background:#fff;border:1px solid #e7e5e0;border-radius:28px;padding:clamp(22px,2.6vw,30px);min-height:170px;">
+            <span style="width:40px;height:40px;border-radius:12px;background:#f2f1ee;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+            <h3 style="margin:0 0 6px;font-size:19px;font-weight:600;">Проверка в ЕГРН</h3>
+            <p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:#57544f;">Право собственности подтверждено по данным Росреестра.</p>
+          </div>
+          <div style="grid-column:span 2;background:#fff;border:1px solid #e7e5e0;border-radius:28px;padding:clamp(22px,2.6vw,30px);min-height:170px;">
+            <span style="width:40px;height:40px;border-radius:12px;background:#f2f1ee;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"></path></svg></span>
+            <h3 style="margin:0 0 6px;font-size:19px;font-weight:600;">Пуш о новых объектах</h3>
+            <p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:#57544f;">Подписка на район — и ты звонишь первым, пока объект «горячий».</p>
+          </div>
+          <div style="grid-column:span 2;background:#fff;border:1px solid #e7e5e0;border-radius:28px;padding:clamp(22px,2.6vw,30px);min-height:170px;">
+            <span style="width:40px;height:40px;border-radius:12px;background:#f2f1ee;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.5V4Z"></path><path d="M8 9h8M8 12h5"></path></svg></span>
+            <h3 style="margin:0 0 6px;font-size:19px;font-weight:600;">Экспорт в CRM</h3>
+            <p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:#57544f;">Открытые контакты выгружаются в твою систему в один клик.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="text-align:center;max-width:640px;margin:0 auto clamp(40px,5vw,56px);">
+          <p style="margin:0 0 14px;font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;" data-reveal>Цены</p>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,52px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;" data-reveal>Плати за контакт, а не за подписку</h2>
+          <p style="margin:18px auto 0;max-width:48ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Начни без подписки. Один закрытый показ окупает месяцы «Сёрчь».</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:stretch;" data-reveal>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:28px;padding:clamp(26px,3vw,34px);display:flex;flex-direction:column;">
+            <div style="font-size:14px;font-weight:600;color:#8f8b84;">Разовый</div>
+            <div style="margin-top:16px;display:flex;align-items:baseline;gap:6px;"><span style="font-size:clamp(38px,4.4vw,52px);font-weight:600;letter-spacing:-0.03em;">199 ₽</span><span style="font-size:15px;font-weight:500;color:#8f8b84;">/ контакт</span></div>
+            <p style="margin:12px 0 22px;font-size:15px;font-weight:500;line-height:1.5;color:#57544f;">Для тех, кто ищет точечно и не хочет подписку.</p>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:26px;">
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Прямой номер собственника</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Проверка в ЕГРН</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Без ежемесячной платы</span>
+            </div>
+            <a href="#top" style="margin-top:auto;text-align:center;border:1px solid #1e1e1e;background:transparent;color:#1e1e1e;font-size:15.5px;font-weight:600;padding:14px;border-radius:999px;transition:all .2s;" style-hover="background:#1e1e1e;color:#fff;">Открыть первый контакт</a>
+          </div>
+          <div style="background:#1e1e1e;color:#fff;border-radius:28px;padding:clamp(26px,3vw,34px);display:flex;flex-direction:column;position:relative;box-shadow:0 30px 60px -34px rgba(30,30,30,0.5);">
+            <div style="position:absolute;top:22px;right:22px;background:#fa3433;color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;">Популярный</div>
+            <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.6);">Профи</div>
+            <div style="margin-top:16px;display:flex;align-items:baseline;gap:6px;"><span style="font-size:clamp(38px,4.4vw,52px);font-weight:600;letter-spacing:-0.03em;">3 000 ₽</span><span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.6);">/ мес</span></div>
+            <p style="margin:12px 0 22px;font-size:15px;font-weight:500;line-height:1.5;color:rgba(255,255,255,0.72);">Для активного риелтора, который ищет каждый день.</p>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:26px;">
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Безлимитный поиск и фильтры</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>25 контактов в месяц включено</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Пуш о новых объектах по районам</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Экспорт в CRM</span>
+            </div>
+            <a href="#top" style="margin-top:auto;text-align:center;border:0;background:#fa3433;color:#fff;font-size:15.5px;font-weight:600;padding:14px;border-radius:999px;transition:background .2s;" style-hover="background:#d21f1e;color:#fff;">Оформить Профи</a>
+          </div>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:28px;padding:clamp(26px,3vw,34px);display:flex;flex-direction:column;">
+            <div style="font-size:14px;font-weight:600;color:#8f8b84;">Команда</div>
+            <div style="margin-top:16px;display:flex;align-items:baseline;gap:6px;"><span style="font-size:clamp(38px,4.4vw,52px);font-weight:600;letter-spacing:-0.03em;">9 900 ₽</span><span style="font-size:15px;font-weight:500;color:#8f8b84;">/ мес</span></div>
+            <p style="margin:12px 0 22px;font-size:15px;font-weight:500;line-height:1.5;color:#57544f;">Для агентства или команды до 5 человек.</p>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:26px;">
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Всё из «Профи» на 5 аккаунтов</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>120 контактов в месяц</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Приоритетные объекты</span>
+              <span style="display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;"><span style="color:#fa3433;font-weight:700;">✓</span>Общая база и роли</span>
+            </div>
+            <a href="#top" style="margin-top:auto;text-align:center;border:1px solid #1e1e1e;background:transparent;color:#1e1e1e;font-size:15.5px;font-weight:600;padding:14px;border-radius:999px;transition:all .2s;" style-hover="background:#1e1e1e;color:#fff;">Запросить доступ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FAQ (ACCORDION) ===== -->
+    <section id="faq" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:800px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="text-align:center;margin-bottom:clamp(36px,5vw,52px);">
+          <p style="margin:0 0 14px;font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;" data-reveal>Вопросы</p>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,52px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;" data-reveal>Коротко о главном</h2>
+        </div>
+        <div id="faq-list" data-reveal style="border-top:1px solid #e7e5e0;"></div>
+      </div>
+    </section>
+
+    <!-- ===== CTA (CENTERED) ===== -->
+    <section id="cta" style="background:#1e1e1e;color:#fff;padding-top:clamp(80px,11vw,150px);padding-bottom:clamp(64px,9vw,110px);text-align:center;" data-reveal>
+      <div style="max-width:900px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <h2 style="margin:0 auto;max-width:16ch;font-size:clamp(36px,6.4vw,86px);font-weight:600;letter-spacing:-0.035em;line-height:0.98;">Перестань звонить <span style="color:#fa3433;">посредникам</span></h2>
+        <p style="margin:24px auto 36px;max-width:44ch;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.5;color:rgba(255,255,255,0.72);">Первые 5 контактов — бесплатно. Найди собственника за 2–3 секунды и звони напрямую уже сегодня.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+          <a href="#top" style="background:#fa3433;color:#fff;font-size:16.5px;font-weight:600;padding:16px 32px;border-radius:999px;transition:background .2s;" style-hover="background:#d21f1e;color:#fff;">Начать бесплатно</a>
+          <a href="#how" style="border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:16.5px;font-weight:600;padding:16px 32px;border-radius:999px;transition:all .2s;" style-hover="background:#fff;color:#1e1e1e;">Как это работает</a>
+        </div>
+        <div style="margin-top:clamp(48px,7vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid rgba(255,255,255,0.16);padding-top:36px;text-align:left;">
+          <div><h3 style="margin:0 0 7px;font-size:18px;font-weight:600;">Прямые контакты</h3><p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:rgba(255,255,255,0.62);">Номера собственников, а не колл-центров агентств.</p></div>
+          <div><h3 style="margin:0 0 7px;font-size:18px;font-weight:600;">Проверенные источники</h3><p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:rgba(255,255,255,0.62);">Объекты сверяются с ЕГРН и открытыми базами.</p></div>
+          <div><h3 style="margin:0 0 7px;font-size:18px;font-weight:600;">Данные под защитой</h3><p style="margin:0;font-size:14.5px;font-weight:500;line-height:1.5;color:rgba(255,255,255,0.62);">Обработка по 152-ФЗ, контакт открывается только тебе.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="padding-top:clamp(56px,7vw,88px);padding-bottom:44px;">
+    <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);justify-content:space-between;padding-bottom:44px;border-bottom:1px solid #e7e5e0;">
+        <div style="flex:1 1 260px;max-width:340px;">
+          <span style="display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:22px;letter-spacing:-0.02em;">Сёрчь<span style="width:8px;height:8px;border-radius:2px;background:#fa3433;display:inline-block;"></span></span>
+          <p style="margin:16px 0 0;font-size:15px;font-weight:500;line-height:1.55;color:#57544f;max-width:32ch;">Поисковик прямых собственников недвижимости для риелторов Санкт-Петербурга.</p>
+        </div>
+        <div style="display:flex;gap:clamp(40px,6vw,88px);flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8f8b84;margin-bottom:16px;">Продукт</div>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;font-weight:500;">
+              <a href="#how" style="color:#1e1e1e;" style-hover="color:#fa3433;">Как это работает</a>
+              <a href="#objects" style="color:#1e1e1e;" style-hover="color:#fa3433;">Объекты</a>
+              <a href="#features" style="color:#1e1e1e;" style-hover="color:#fa3433;">Возможности</a>
+              <a href="#pricing" style="color:#1e1e1e;" style-hover="color:#fa3433;">Тарифы</a>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8f8b84;margin-bottom:16px;">Компания</div>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;font-weight:500;">
+              <a href="#top" style="color:#1e1e1e;" style-hover="color:#fa3433;">О «Сёрчь»</a>
+              <a href="#faq" style="color:#1e1e1e;" style-hover="color:#fa3433;">Вопросы</a>
+              <a href="#top" style="color:#1e1e1e;" style-hover="color:#fa3433;">Контакты</a>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#8f8b84;margin-bottom:16px;">Правовое</div>
+            <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;font-weight:500;">
+              <a href="#top" style="color:#1e1e1e;" style-hover="color:#fa3433;">Оферта</a>
+              <a href="#top" style="color:#1e1e1e;" style-hover="color:#fa3433;">Политика 152-ФЗ</a>
+              <a href="#top" style="color:#1e1e1e;" style-hover="color:#fa3433;">Согласие на данные</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:13.5px;font-weight:500;color:#8f8b84;">© <span class="year">2026</span> Сёрчь. Санкт-Петербург.</span>
+        <span style="font-size:13.5px;font-weight:500;color:#8f8b84;">Сделано по дизайн-системе «Сёрчь» v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = [
+    { id:'a', rooms:'2-комн', area:58, floor:'4/9', metro:'Петроградская', min:6, district:'Петроградский', sale:'15,9 млн', perM:'274 000', rent:'52 000', disc:12, phone:'+7 921 508-44-12' },
+    { id:'b', rooms:'1-комн', area:38, floor:'7/12', metro:'Василеостровская', min:4, district:'Василеостровский', sale:'9,4 млн', perM:'247 000', rent:'41 000', disc:8, phone:'+7 911 240-17-63' },
+    { id:'c', rooms:'3-комн', area:82, floor:'5/16', metro:'Московская', min:9, district:'Московский', sale:'21,2 млн', perM:'259 000', rent:'70 000', disc:15, phone:'+7 981 335-90-08' },
+    { id:'d', rooms:'Студия', area:27, floor:'9/18', metro:'Приморская', min:7, district:'Приморский', sale:'6,7 млн', perM:'248 000', rent:'33 000', disc:9, phone:'+7 999 411-22-05' },
+    { id:'e', rooms:'2-комн', area:61, floor:'3/7', metro:'Чёрная речка', min:5, district:'Приморский', sale:'14,3 млн', perM:'234 000', rent:'49 000', disc:11, phone:'+7 921 664-51-30' }
+  ];
+  var COUNTS = { 'Все район':247, 'Петроградский':38, 'Василеостровский':29, 'Московский':41, 'Приморский':63 };
+  var DISTRICTS = ['Все район','Петроградский','Василеостровский','Московский','Приморский'];
+  var LABELS = { 'Все район':'Все районы' };
+  var STEPS = ['Задай параметры','Получи объекты','Открой номер','Звони владельцу'];
+  var FAQ = [
+    { q:'Откуда берутся номера собственников?', a:'Мы агрегируем открытые объявления и оставляем только те, что размещены самими владельцами: сверяем с ЕГРН и отсекаем агентские аккаунты и дубли.' },
+    { q:'Чем это отличается от Авито и Циана?', a:'На классифайдах до 80% «собственников» — на деле агенты. «Сёрчь» показывает только реальных владельцев и сразу даёт прямой номер, без обзвона посредников.' },
+    { q:'Это законно? Что с 152-ФЗ?', a:'Да. Мы работаем с персональными данными по 152-ФЗ. Контакт открывается только вам и только по объявлениям из открытого доступа.' },
+    { q:'А если номер оказался агентом?', a:'Вернём контакт бесплатно. Если объект не от собственника — деньги за него не списываются.' },
+    { q:'Работает за пределами Петербурга?', a:'Сейчас только Санкт-Петербург и ближайшие пригороды. Другие города — в планах, следите за обновлениями.' }
+  ];
+
+  var state = { mode:'buy', district:'Все район', searching:false, revealed:{}, step:0, faqOpen:null, searchTimer:null };
+  var $ = function(id){ return document.getElementById(id); };
+  var priceText = function(c){ return state.mode==='buy' ? (c.sale+' ₽') : (c.rent+' ₽/мес'); };
+
+  /* ---------- hero phone: filter + search ---------- */
+  function filteredCards(){
+    var f = state.district==='Все район' ? DATA.slice(0,3) : DATA.filter(function(x){return x.district===state.district;});
+    if(!f.length) f = DATA.slice(0,3);
+    return f.slice(0,3);
+  }
+  function phoneCardHTML(c){
+    var rev = !!state.revealed[c.id];
+    var btnBg = rev ? '#1e1e1e' : '#fa3433';
+    var label = rev
+      ? '<span style="font-variant-numeric:tabular-nums;letter-spacing:0.02em;">'+c.phone+'</span>'
+      : '<span>Показать номер · 199 ₽</span>';
+    var specs = c.rooms+' · '+c.area+' м² · '+c.metro+' '+c.min+' мин';
+    return '<div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:15px;">'
+      + '<div style="display:flex;gap:6px;align-items:center;margin-bottom:11px;">'
+      + '<span style="display:inline-flex;align-items:center;gap:5px;background:#1e1e1e;color:#fff;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;"><span style="width:4px;height:4px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Собственник</span>'
+      + '<span style="background:#fa3433;color:#fff;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px;">−'+c.disc+'%</span>'
+      + '</div>'
+      + '<div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1;">'+priceText(c)+'</div>'
+      + '<div style="margin-top:8px;font-size:13.5px;font-weight:500;color:#57544f;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="width:16px;height:16px;border-radius:999px;background:#fa3433;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">М</span>'+specs+'</div>'
+      + '<button data-reveal-id="'+c.id+'" style="margin-top:12px;width:100%;border:0;background:'+btnBg+';color:#fff;font-size:14px;font-weight:600;padding:12px;border-radius:12px;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;">'+label+'</button>'
+      + '</div>';
+  }
+  function renderPhoneList(){ $('sc-list').innerHTML = filteredCards().map(phoneCardHTML).join(''); }
+
+  function renderChips(){
+    $('sc-chips').innerHTML = DISTRICTS.map(function(d){
+      var active = state.district===d;
+      var bg = active ? '#1e1e1e' : '#f2f1ee';
+      var col = active ? '#fff' : '#57544f';
+      return '<button data-district="'+d+'" style="flex:0 0 auto;border:0;background:'+bg+';color:'+col+';font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .18s;">'+(LABELS[d]||d)+'</button>';
+    }).join('');
+  }
+  function syncSearchUI(){
+    $('sc-district').textContent = LABELS[state.district]||state.district;
+    $('sc-count').textContent = String(COUNTS[state.district]!=null ? COUNTS[state.district] : 247);
+    $('sc-shimmer').style.display = state.searching ? 'flex' : 'none';
+    $('sc-list').style.display = state.searching ? 'none' : 'flex';
+    $('sc-elapsed').style.visibility = state.searching ? 'hidden' : 'visible';
+  }
+  function doSearch(d){
+    if(state.searchTimer) clearTimeout(state.searchTimer);
+    state.district = d; state.searching = true;
+    renderChips(); syncSearchUI();
+    state.searchTimer = setTimeout(function(){
+      state.searching = false;
+      var e = (2 + Math.random()*0.9).toFixed(1).replace('.', ',');
+      $('sc-elapsed').innerHTML = '<span style="width:5px;height:5px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Найдено за '+e+' с';
+      renderPhoneList(); syncSearchUI();
+    }, 1500);
+  }
+  function setMode(m){
+    state.mode = m;
+    var buy = m==='buy';
+    $('btn-buy').setAttribute('style','flex:1;border:0;background:'+(buy?'#fff':'transparent')+';color:'+(buy?'#1e1e1e':'#8f8b84')+';font-size:14px;font-weight:600;padding:9px;border-radius:10px;cursor:pointer;transition:all .18s;box-shadow:'+(buy?'0 1px 3px rgba(30,30,30,0.12)':'none')+';');
+    $('btn-rent').setAttribute('style','flex:1;border:0;background:'+(!buy?'#fff':'transparent')+';color:'+(!buy?'#1e1e1e':'#8f8b84')+';font-size:14px;font-weight:600;padding:9px;border-radius:10px;cursor:pointer;transition:all .18s;box-shadow:'+(!buy?'0 1px 3px rgba(30,30,30,0.12)':'none')+';');
+    renderPhoneList(); renderRail();
+  }
+
+  /* ---------- objects rail ---------- */
+  function railCardHTML(c){
+    var rev = !!state.revealed[c.id];
+    var btnBg = rev ? '#1e1e1e' : '#fa3433';
+    var label = rev
+      ? '<span style="font-variant-numeric:tabular-nums;letter-spacing:0.02em;">'+c.phone+'</span>'
+      : '<span>Показать номер · 199 ₽</span>';
+    var perM = state.mode==='buy' ? ('≈ '+c.perM+' ₽ / м²') : 'в месяц';
+    return '<div style="scroll-snap-align:start;flex:0 0 auto;width:300px;background:#ffffff;border:1px solid #e7e5e0;border-radius:26px;padding:22px;box-shadow:0 1px 2px rgba(30,30,30,0.04),0 24px 50px -36px rgba(30,30,30,0.22);">'
+      + '<div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;">'
+      + '<span style="display:inline-flex;align-items:center;gap:6px;background:#1e1e1e;color:#fff;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;"><span style="width:4px;height:4px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Собственник</span>'
+      + '<span style="background:#fa3433;color:#fff;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;">−'+c.disc+'%</span>'
+      + '</div>'
+      + '<div style="font-size:30px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1;">'+priceText(c)+'</div>'
+      + '<div style="margin-top:6px;font-size:13px;font-weight:500;color:#8f8b84;">'+perM+'</div>'
+      + '<div style="margin-top:15px;font-size:15px;font-weight:600;">'+c.rooms+' · '+c.area+' м² · '+c.floor+' эт.</div>'
+      + '<div style="margin-top:9px;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:#57544f;"><span style="width:17px;height:17px;border-radius:999px;background:#fa3433;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">М</span>'+c.metro+' · '+c.min+' мин</div>'
+      + '<div style="height:1px;background:#e7e5e0;margin:16px 0;"></div>'
+      + '<button data-reveal-id="'+c.id+'" style="width:100%;border:0;background:'+btnBg+';color:#fff;font-size:15px;font-weight:600;padding:14px;border-radius:14px;cursor:pointer;transition:background .2s;">'+label+'</button>'
+      + '</div>';
+  }
+  function renderRail(){
+    var trailer = '<div style="scroll-snap-align:start;flex:0 0 auto;width:230px;display:flex;align-items:center;justify-content:center;">'
+      + '<a href="#pricing" style="display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#1e1e1e;" style-hover="color:#fa3433;">Смотреть все 247 →</a>'
+      + '</div>';
+    $('rail-list').innerHTML = DATA.map(railCardHTML).join('') + trailer;
+    bindHover($('rail-list'));
+  }
+
+  function reveal(id){
+    if(state.revealed[id]) return;
+    state.revealed[id] = true;
+    renderPhoneList(); renderRail();
+  }
+
+  /* ---------- steps ---------- */
+  function renderStepIndex(){
+    $('step-index').innerHTML = STEPS.map(function(t,i){
+      var active = state.step===i;
+      var color = active ? '#1e1e1e' : '#a3a09a';
+      var numColor = active ? '#fa3433' : '#c4c1bb';
+      return '<button data-step-i="'+i+'" style="width:100%;display:flex;gap:14px;align-items:baseline;text-align:left;border:0;border-top:1px solid #e7e5e0;background:transparent;cursor:pointer;padding:16px 0;">'
+        + '<span style="flex:0 0 auto;width:22px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:'+numColor+';">0'+(i+1)+'</span>'
+        + '<span style="font-size:clamp(18px,2vw,23px);font-weight:600;letter-spacing:-0.015em;color:'+color+';transition:color .25s;">'+t+'</span>'
+        + '</button>';
+    }).join('');
+  }
+  function scrollToCard(i){
+    var el = document.querySelector('[data-step="'+i+'"]');
+    if(el){ var y = el.getBoundingClientRect().top + window.pageYOffset - 88; window.scrollTo({ top:y, behavior:'smooth' }); }
+  }
+  function observeSteps(){
+    if(!('IntersectionObserver' in window)) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ var i = parseInt(e.target.getAttribute('data-step'),10); if(state.step!==i){ state.step=i; renderStepIndex(); } }
+      });
+    }, { rootMargin:'-45% 0px -45% 0px', threshold:0 });
+    cards.forEach(function(c){ io.observe(c); });
+  }
+
+  /* ---------- faq ---------- */
+  function renderFaq(){
+    $('faq-list').innerHTML = FAQ.map(function(f,i){
+      var open = state.faqOpen===i;
+      var sign = open ? '−' : '+';
+      var signBg = open ? '#fa3433' : '#f2f1ee';
+      var signColor = open ? '#fff' : '#1e1e1e';
+      var ans = open ? '<p style="margin:0;padding:0 0 24px;max-width:62ch;font-size:16px;font-weight:500;line-height:1.6;color:#57544f;">'+f.a+'</p>' : '';
+      return '<div style="border-bottom:1px solid #e7e5e0;">'
+        + '<button data-faq="'+i+'" style="width:100%;border:0;background:transparent;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;cursor:pointer;">'
+        + '<span style="font-size:clamp(17px,2vw,20px);font-weight:600;letter-spacing:-0.01em;color:#1e1e1e;">'+f.q+'</span>'
+        + '<span style="flex:0 0 auto;width:30px;height:30px;border-radius:999px;background:'+signBg+';color:'+signColor+';font-size:20px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;line-height:1;">'+sign+'</span>'
+        + '</button>' + ans + '</div>';
+    }).join('');
+  }
+
+  /* ---------- hover shim (replaces DC style-hover) ---------- */
+  function bindHover(scope){
+    (scope||document).querySelectorAll('[style-hover]').forEach(function(el){
+      if(el._hb) return; el._hb = true;
+      var base = el.getAttribute('style')||'';
+      var hov = el.getAttribute('style-hover')||'';
+      el.addEventListener('mouseenter', function(){ el.setAttribute('style', base+';'+hov); });
+      el.addEventListener('mouseleave', function(){ el.setAttribute('style', base); });
+    });
+  }
+
+  /* ---------- reveal-on-scroll (DC data-reveal, .7s cubic-bezier(.16,1,.3,1)) ---------- */
+  function revealOnScroll(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if(reduce || !('IntersectionObserver' in window)){ els.forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target;
+        var d = parseInt(el.getAttribute('data-reveal-delay')||'0',10);
+        el.style.transition = 'opacity .7s cubic-bezier(.16,1,.3,1) '+d+'ms, transform .7s cubic-bezier(.16,1,.3,1) '+d+'ms';
+        el.style.opacity='1'; el.style.transform='none';
+        io.unobserve(el);
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var inView = r.top < window.innerHeight*0.94 && r.bottom > 0;
+      if(inView){ el.style.opacity='1'; el.style.transform='none'; }
+      else { el.style.opacity='0'; el.style.transform='translateY(26px)'; io.observe(el); }
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+  function initMenu(){
+    var burger = $('burger'), panel = $('menu-panel');
+    function close(){ panel.style.display='none'; burger.setAttribute('aria-expanded','false'); burger.textContent='☰'; }
+    function toggle(){ var open = panel.style.display==='block'; if(open) close(); else { panel.style.display='block'; burger.setAttribute('aria-expanded','true'); burger.textContent='✕'; } }
+    burger.addEventListener('click', toggle);
+    document.querySelectorAll('[data-close-menu]').forEach(function(a){ a.addEventListener('click', close); });
+    window.matchMedia('(min-width:821px)').addEventListener('change', function(e){ if(e.matches) close(); });
+  }
+
+  /* ---------- init ---------- */
+  function init(){
+    renderChips(); renderPhoneList(); renderRail(); renderStepIndex(); renderFaq();
+    setMode('buy');
+    syncSearchUI();
+
+    $('sc-chips').addEventListener('click', function(e){ var b=e.target.closest('[data-district]'); if(b) doSearch(b.getAttribute('data-district')); });
+    $('btn-buy').addEventListener('click', function(){ setMode('buy'); });
+    $('btn-rent').addEventListener('click', function(){ setMode('rent'); });
+    document.body.addEventListener('click', function(e){ var b=e.target.closest('[data-reveal-id]'); if(b) reveal(b.getAttribute('data-reveal-id')); });
+    $('step-index').addEventListener('click', function(e){ var b=e.target.closest('[data-step-i]'); if(b) scrollToCard(parseInt(b.getAttribute('data-step-i'),10)); });
+    $('faq-list').addEventListener('click', function(e){ var b=e.target.closest('[data-faq]'); if(b){ var i=parseInt(b.getAttribute('data-faq'),10); state.faqOpen = state.faqOpen===i ? null : i; renderFaq(); } });
+
+    initMenu();
+    bindHover(document);
+    Array.prototype.slice.call(document.querySelectorAll('.year')).forEach(function(el){ el.textContent = new Date().getFullYear(); });
+    requestAnimationFrame(function(){ revealOnScroll(); observeSteps(); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

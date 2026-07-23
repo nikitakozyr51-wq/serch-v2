@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сёрчь — дизайн-система v1.0</title>
+<meta name="description" content="Дизайн-система «Сёрчь»: сетка 12 колонок, цвет, типографика Inter Tight, компоненты. Один акцент #fa3433, много воздуха, всё по сетке.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter Tight',system-ui,-apple-system,sans-serif;background:#f9f9f9;color:#1e1e1e;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  p{text-wrap:pretty;}
+  a{color:#fa3433;text-decoration:none;}
+  a:hover{color:#d21f1e;}
+  ::selection{background:#fa3433;color:#fff;}
+  button{font-family:inherit;}
+  .ds-nav{display:flex;}
+  @media (max-width:760px){.ds-nav{display:none;}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div id="dc-root" style="position:relative;overflow-x:hidden;background:#f9f9f9;">
+
+  <!-- ===== TOPBAR ===== -->
+  <header style="position:fixed;top:0;left:0;right:0;height:60px;z-index:80;background:rgba(249,249,249,0.82);backdrop-filter:saturate(1.1) blur(14px);-webkit-backdrop-filter:saturate(1.1) blur(14px);border-bottom:1px solid #e7e5e0;">
+    <div style="max-width:1200px;margin:0 auto;height:100%;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#top" style="display:inline-flex;align-items:center;gap:9px;color:#1e1e1e;font-weight:600;font-size:19px;letter-spacing:-0.02em;">Сёрчь<span style="width:8px;height:8px;border-radius:2px;background:#fa3433;display:inline-block;transform:translateY(1px);"></span></a>
+      <nav class="ds-nav" style="align-items:center;gap:clamp(14px,2.2vw,30px);font-size:14px;font-weight:500;">
+        <a href="#principles" style="color:#57544f;" style-hover="color:#1e1e1e;">Принципы</a>
+        <a href="#grid" style="color:#57544f;" style-hover="color:#1e1e1e;">Сетка</a>
+        <a href="#color" style="color:#57544f;" style-hover="color:#1e1e1e;">Цвет</a>
+        <a href="#type" style="color:#57544f;" style-hover="color:#1e1e1e;">Шрифт</a>
+        <a href="#components" style="color:#57544f;" style-hover="color:#1e1e1e;">Компоненты</a>
+      </nav>
+      <span style="font-size:13px;font-weight:500;color:#8f8b84;font-variant-numeric:tabular-nums;">v1.0</span>
+    </div>
+  </header>
+
+  <!-- ===== GRID OVERLAY ===== -->
+  <div id="grid-overlay" style="position:fixed;inset:0;z-index:70;pointer-events:none;display:none;">
+    <div style="max-width:1200px;margin:0 auto;height:100%;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);display:flex;gap:24px;" id="grid-overlay-cols"></div>
+  </div>
+
+  <main id="top" style="position:relative;z-index:1;">
+
+    <!-- ===== HERO ===== -->
+    <section style="padding-top:clamp(112px,15vw,168px);padding-bottom:clamp(56px,8vw,104px);scroll-margin-top:80px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,72px);align-items:flex-end;">
+        <div style="flex:1 1 460px;min-width:0;" data-reveal>
+          <p style="display:inline-flex;align-items:center;gap:9px;margin:0 0 26px;font-size:12.5px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#8f8b84;"><span style="width:6px;height:6px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Дизайн-система · v1.0</p>
+          <h1 style="margin:0;font-size:clamp(42px,7vw,92px);font-weight:600;letter-spacing:-0.035em;line-height:0.95;">Правила, на&nbsp;которых держится <span style="color:#fa3433;">Сёрчь</span>.</h1>
+          <p style="margin:28px 0 0;max-width:34ch;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.5;color:#57544f;">Единый язык продукта: сетка, цвет, шрифт и компоненты. Один акцент, много воздуха, всё выровнено по 12&nbsp;колонкам — чтобы интерфейс выглядел дорого и собранно.</p>
+          <div style="margin-top:38px;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid #e7e5e0;">
+            <div style="padding:18px 28px 0 0;">
+              <div style="font-size:13px;font-weight:500;color:#8f8b84;">Шрифт</div>
+              <div style="font-size:18px;font-weight:600;margin-top:3px;">Inter Tight</div>
+            </div>
+            <div style="padding:18px 28px 0;border-left:1px solid #e7e5e0;">
+              <div style="font-size:13px;font-weight:500;color:#8f8b84;">Акцент</div>
+              <div style="font-size:18px;font-weight:600;margin-top:3px;color:#fa3433;">#fa3433</div>
+            </div>
+            <div style="padding:18px 0 0 28px;border-left:1px solid #e7e5e0;">
+              <div style="font-size:13px;font-weight:500;color:#8f8b84;">Сетка</div>
+              <div style="font-size:18px;font-weight:600;margin-top:3px;">12 колонок</div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:0 1 360px;min-width:280px;" data-reveal data-reveal-delay="120">
+          <div style="width:100%;background:#ffffff;border:1px solid #e7e5e0;border-radius:26px;padding:22px;box-shadow:0 1px 2px rgba(30,30,30,0.04),0 30px 60px -34px rgba(30,30,30,0.28);">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:18px;">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:#1e1e1e;color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;"><span style="width:5px;height:5px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Собственник</span>
+              <span style="background:#fa3433;color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;">−12% к рынку</span>
+            </div>
+            <div style="font-size:34px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1;">15,9 млн ₽</div>
+            <div style="margin-top:6px;font-size:13.5px;font-weight:500;color:#8f8b84;">≈ 274 000 ₽ / м²</div>
+            <div style="margin-top:16px;font-size:16px;font-weight:600;">2-комн · 58 м² · 4/9 эт.</div>
+            <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:#57544f;"><span style="width:18px;height:18px;border-radius:999px;background:#fa3433;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">М</span>Петроградская · 6 мин пешком</div>
+            <div style="margin-top:4px;font-size:13.5px;font-weight:500;color:#8f8b84;padding-left:26px;">Большой пр. П.С., Петроградский р-н</div>
+            <div style="height:1px;background:#e7e5e0;margin:18px 0;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:15px;font-weight:500;color:#8f8b84;">Телефон владельца</span><span style="font-size:16px;font-weight:600;letter-spacing:0.04em;filter:blur(4px);user-select:none;">+7 921 508 44 12</span></div>
+            <button style="width:100%;border:0;background:#fa3433;color:#fff;font-size:16px;font-weight:600;padding:15px;border-radius:999px;cursor:pointer;transition:background .2s;" style-hover="background:#d21f1e;">Показать номер · 199 ₽</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRINCIPLES ===== -->
+    <section id="principles" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:52px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">01</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Четыре принципа</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(28px,3vw,44px);">
+          <div data-reveal data-reveal-delay="0">
+            <div style="font-size:22px;font-weight:600;color:#fa3433;margin-bottom:14px;">①</div>
+            <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-0.01em;">Воздух держит внимание</h3>
+            <p style="margin:0;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Пустота — инструмент, а не пробел. Крупные поля, простор между блоками, ничего лишнего в кадре.</p>
+          </div>
+          <div data-reveal data-reveal-delay="80">
+            <div style="font-size:22px;font-weight:600;color:#fa3433;margin-bottom:14px;">②</div>
+            <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-0.01em;">Всё по сетке</h3>
+            <p style="margin:0;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">12 колонок и сквозные направляющие. Каждый край и отступ выровнен — никакой случайной геометрии.</p>
+          </div>
+          <div data-reveal data-reveal-delay="160">
+            <div style="font-size:22px;font-weight:600;color:#fa3433;margin-bottom:14px;">③</div>
+            <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-0.01em;">Один акцент</h3>
+            <p style="margin:0;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Красный #fa3433 — единственный цвет-сигнал. Ведёт к действию и почти не заполняет фон. Синий и оранжевый под запретом.</p>
+          </div>
+          <div data-reveal data-reveal-delay="240">
+            <div style="font-size:22px;font-weight:600;color:#fa3433;margin-bottom:14px;">④</div>
+            <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-0.01em;">Цифра — герой</h3>
+            <p style="margin:0;font-size:15.5px;font-weight:500;line-height:1.55;color:#57544f;">Главное не абзац, а число. Цена, «−12%», «0 посредников» — крупно, во весь блок.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GRID ===== -->
+    <section id="grid" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">02</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Сетка · 12 колонок</h2>
+        </div>
+        <p style="margin:0 0 44px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Контейнер 1200px, поля тянутся от 20px на телефоне до 48px на десктопе. Сквозные направляющие идут через весь макет — включи оверлей кнопкой справа внизу и увидишь, как всё встаёт на колонки.</p>
+        <div id="grid-cols" style="display:flex;gap:6px;margin-bottom:14px;" data-reveal></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:40px;" data-reveal>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;">
+            <div style="font-size:13px;font-weight:500;color:#8f8b84;margin-bottom:6px;">Мобайл &lt; 640px</div>
+            <div style="font-size:19px;font-weight:600;">4 колонки</div>
+            <div style="font-size:14px;font-weight:500;color:#57544f;margin-top:4px;">гаттер 16 · поля 20</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;">
+            <div style="font-size:13px;font-weight:500;color:#8f8b84;margin-bottom:6px;">Планшет 640–1024</div>
+            <div style="font-size:19px;font-weight:600;">8 колонок</div>
+            <div style="font-size:14px;font-weight:500;color:#57544f;margin-top:4px;">гаттер 20 · поля 32</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;">
+            <div style="font-size:13px;font-weight:500;color:#8f8b84;margin-bottom:6px;">Десктоп &gt; 1024px</div>
+            <div style="font-size:19px;font-weight:600;">12 колонок</div>
+            <div style="font-size:14px;font-weight:500;color:#57544f;margin-top:4px;">гаттер 24 · поля 48 · макс 1200</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== COLOR ===== -->
+    <section id="color" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">03</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Цвет</h2>
+        </div>
+        <p style="margin:0 0 44px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Три опоры: near-white фон, off-black текст (не чистый чёрный), один красный акцент. Плюс тёплая нейтральная шкала для второстепенного. Акцент — не больше ~10% площади экрана.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-bottom:26px;" data-reveal>
+          <div style="border:1px solid #e7e5e0;border-radius:18px;overflow:hidden;background:#fff;">
+            <div style="height:104px;background:#f9f9f9;border-bottom:1px solid #e7e5e0;"></div>
+            <div style="padding:14px 16px;"><div style="font-size:15px;font-weight:600;">Surface</div><div style="font-size:13px;font-weight:500;color:#8f8b84;margin-top:2px;">#f9f9f9 · фон</div></div>
+          </div>
+          <div style="border:1px solid #e7e5e0;border-radius:18px;overflow:hidden;background:#fff;">
+            <div style="height:104px;background:#ffffff;border-bottom:1px solid #e7e5e0;"></div>
+            <div style="padding:14px 16px;"><div style="font-size:15px;font-weight:600;">Surface elev.</div><div style="font-size:13px;font-weight:500;color:#8f8b84;margin-top:2px;">#ffffff · карточки</div></div>
+          </div>
+          <div style="border:1px solid #e7e5e0;border-radius:18px;overflow:hidden;background:#fff;">
+            <div style="height:104px;background:#1e1e1e;"></div>
+            <div style="padding:14px 16px;"><div style="font-size:15px;font-weight:600;">Ink</div><div style="font-size:13px;font-weight:500;color:#8f8b84;margin-top:2px;">#1e1e1e · текст</div></div>
+          </div>
+          <div style="border:1px solid #e7e5e0;border-radius:18px;overflow:hidden;background:#fff;">
+            <div style="height:104px;background:#fa3433;"></div>
+            <div style="padding:14px 16px;"><div style="font-size:15px;font-weight:600;">Accent</div><div style="font-size:13px;font-weight:500;color:#8f8b84;margin-top:2px;">#fa3433 · действие</div></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0;border-radius:16px;overflow:hidden;border:1px solid #e7e5e0;margin-bottom:46px;" data-reveal>
+          <div style="flex:1;min-width:90px;height:64px;background:#1e1e1e;"></div>
+          <div style="flex:1;min-width:90px;height:64px;background:#57544f;"></div>
+          <div style="flex:1;min-width:90px;height:64px;background:#8f8b84;"></div>
+          <div style="flex:1;min-width:90px;height:64px;background:#c4c1bb;"></div>
+          <div style="flex:1;min-width:90px;height:64px;background:#e7e5e0;"></div>
+          <div style="flex:1;min-width:90px;height:64px;background:#f2f1ee;"></div>
+        </div>
+        <div data-reveal>
+          <p style="display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8f8b84;">Под запретом</p>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;">
+            <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:#ff7a1a;position:relative;overflow:hidden;"><div style="position:absolute;inset:0;background:linear-gradient(to top left,transparent calc(50% - 1.5px),#1e1e1e calc(50% - 1.5px),#1e1e1e calc(50% + 1.5px),transparent calc(50% + 1.5px));"></div></div><div><div style="font-size:14.5px;font-weight:600;">Оранжевый</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">цвет конкурента</div></div></div>
+            <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:#2f6bff;position:relative;overflow:hidden;"><div style="position:absolute;inset:0;background:linear-gradient(to top left,transparent calc(50% - 1.5px),#1e1e1e calc(50% - 1.5px),#1e1e1e calc(50% + 1.5px),transparent calc(50% + 1.5px));"></div></div><div><div style="font-size:14.5px;font-weight:600;">Синий</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">весь рынок CRM</div></div></div>
+            <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:#000000;position:relative;overflow:hidden;"><div style="position:absolute;inset:0;background:linear-gradient(to top left,transparent calc(50% - 1.5px),#fa3433 calc(50% - 1.5px),#fa3433 calc(50% + 1.5px),transparent calc(50% + 1.5px));"></div></div><div><div style="font-size:14.5px;font-weight:600;">Чистый чёрный</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">только #1e1e1e</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TYPOGRAPHY ===== -->
+    <section id="type" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">04</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Типографика · Inter Tight</h2>
+        </div>
+        <p style="margin:0 0 46px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Один шрифт на всё. Дисплей — вес 600 с тесным трекингом (−0.03em), тело — 500 для читаемости. Двухцветный заголовок: часть чернилами, ключевое слово акцентом.</p>
+        <div style="border-top:1px solid #e7e5e0;" data-reveal>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:26px 0;border-bottom:1px solid #e7e5e0;"><div style="font-size:clamp(38px,6vw,80px);font-weight:600;letter-spacing:-0.035em;line-height:0.95;">Прямой <span style="color:#fa3433;">контакт</span></div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">Display · 600 · −0.035em · 0.95</div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:24px 0;border-bottom:1px solid #e7e5e0;"><div style="font-size:clamp(30px,4.4vw,54px);font-weight:600;letter-spacing:-0.03em;line-height:1;">Заголовок первого уровня</div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">H1 · 600 · −0.03em</div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid #e7e5e0;"><div style="font-size:clamp(24px,3.2vw,38px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;">Заголовок секции</div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">H2 · 600 · −0.02em</div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid #e7e5e0;"><div style="font-size:22px;font-weight:600;letter-spacing:-0.01em;">Подзаголовок блока</div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">H3 · 600</div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid #e7e5e0;"><div style="font-size:19px;font-weight:500;line-height:1.5;color:#57544f;max-width:46ch;">Ведущий абзац. Крупный текст под заголовком, который вводит в тему секции и держит воздух.</div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">Lead · 500</div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid #e7e5e0;"><div style="font-size:16px;font-weight:500;line-height:1.6;color:#57544f;max-width:52ch;">Основной текст. Используется в описаниях, карточках и списках. Комфортная высота строки 1.6.</div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">Body · 500 · 1.6</div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;"><div style="font-size:12.5px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#8f8b84;">Надзаголовок / eyebrow</div><div style="font-size:13px;font-weight:500;color:#8f8b84;white-space:nowrap;">Overline · 600 · 0.15em</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GEOMETRY ===== -->
+    <section id="geometry" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">05</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Геометрия · тёплый squircle</h2>
+        </div>
+        <p style="margin:0 0 46px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Строгость сетки уравновешена мягкими формами. Скругления от 14 до 32px, кнопки — пилюли. Одна шкала радиусов на все поверхности.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;" data-reveal>
+          <div style="text-align:center;"><div style="height:120px;background:#fff;border:1px solid #e7e5e0;border-radius:14px;"></div><div style="margin-top:12px;font-size:15px;font-weight:600;">14px</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">поля, чипы</div></div>
+          <div style="text-align:center;"><div style="height:120px;background:#fff;border:1px solid #e7e5e0;border-radius:20px;"></div><div style="margin-top:12px;font-size:15px;font-weight:600;">20px</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">мелкие карточки</div></div>
+          <div style="text-align:center;"><div style="height:120px;background:#fff;border:1px solid #e7e5e0;border-radius:26px;"></div><div style="margin-top:12px;font-size:15px;font-weight:600;">26px</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">карточка-объект</div></div>
+          <div style="text-align:center;"><div style="height:120px;background:#fff;border:1px solid #e7e5e0;border-radius:32px;"></div><div style="margin-top:12px;font-size:15px;font-weight:600;">32px</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">крупные блоки</div></div>
+          <div style="text-align:center;"><div style="height:120px;background:#fa3433;border-radius:999px;"></div><div style="margin-top:12px;font-size:15px;font-weight:600;">999px</div><div style="font-size:13px;font-weight:500;color:#8f8b84;">кнопки, пилюли</div></div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== SPACING ===== -->
+    <section id="spacing" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">06</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Ритм и отступы</h2>
+        </div>
+        <p style="margin:0 0 44px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Шаг 4px, базовая единица 8px. Секции дышат по вертикали: от 64px на мобайле до 132px на десктопе.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;" data-reveal>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:4px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">4</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">внутри чипов, микроотступы</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:8px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">8</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">базовая единица</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:16px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">16</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">между элементами в карточке</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:24px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">24</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">гаттер сетки</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:48px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">48</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">поля контейнера</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:96px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">96</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">между секциями</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><div style="width:132px;height:22px;background:#fa3433;border-radius:2px;"></div><span style="font-size:14px;font-weight:600;width:44px;">132</span><span style="font-size:13.5px;font-weight:500;color:#8f8b84;">вертикальный ритм секций, десктоп</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPONENTS ===== -->
+    <section id="components" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">07</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Компоненты</h2>
+        </div>
+        <p style="margin:0 0 52px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Ядро продукта: кнопки, поиск с фильтрами, бейджи, карточка-объект и цифра-герой. Из этих деталей собирается весь лендинг.</p>
+
+        <!-- Buttons -->
+        <div style="margin-bottom:56px;" data-reveal>
+          <p style="margin:0 0 20px;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8f8b84;">Кнопки</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+            <button style="border:0;background:#fa3433;color:#fff;font-size:16px;font-weight:600;padding:14px 26px;border-radius:999px;cursor:pointer;transition:background .2s;" style-hover="background:#d21f1e;">Показать номер · 199 ₽</button>
+            <button style="border:1px solid #1e1e1e;background:transparent;color:#1e1e1e;font-size:16px;font-weight:600;padding:14px 26px;border-radius:999px;cursor:pointer;transition:all .2s;" style-hover="background:#1e1e1e;color:#fff;">Забронировать показ</button>
+            <button style="border:0;background:transparent;color:#1e1e1e;font-size:16px;font-weight:600;padding:14px 12px;border-radius:999px;cursor:pointer;" style-hover="color:#fa3433;">Смотреть все →</button>
+            <button style="border:0;background:#e7e5e0;color:#a3a09a;font-size:16px;font-weight:600;padding:14px 26px;border-radius:999px;cursor:not-allowed;">Недоступно</button>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div style="margin-bottom:56px;" data-reveal>
+          <p style="margin:0 0 20px;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8f8b84;">Поиск и фильтры</p>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:22px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 1px 2px rgba(30,30,30,0.04);max-width:720px;">
+            <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:10px;padding:8px 12px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8f8b84" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+              <span style="font-size:16px;font-weight:500;color:#8f8b84;">Район, метро или адрес…</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span style="background:#f2f1ee;color:#1e1e1e;font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;">Петроградский ×</span>
+              <span style="background:#f2f1ee;color:#1e1e1e;font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;">до 18 млн ×</span>
+              <span style="background:#f2f1ee;color:#57544f;font-size:14px;font-weight:500;padding:9px 14px;border-radius:999px;">+ площадь</span>
+            </div>
+            <button style="border:0;background:#fa3433;color:#fff;font-size:15px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .2s;" style-hover="background:#d21f1e;">Найти</button>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div style="margin-bottom:56px;" data-reveal>
+          <p style="margin:0 0 20px;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8f8b84;">Бейджи</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <span style="display:inline-flex;align-items:center;gap:6px;background:#1e1e1e;color:#fff;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;"><span style="width:5px;height:5px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Собственник</span>
+            <span style="background:#fa3433;color:#fff;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;">−12% к рынку</span>
+            <span style="border:1px solid #e7e5e0;color:#57544f;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;background:#fff;">Проверено в ЕГРН</span>
+            <span style="background:#f2f1ee;color:#57544f;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;">Новое · 2 ч назад</span>
+          </div>
+        </div>
+
+        <!-- Object card + number hero side by side -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start;" data-reveal>
+          <div>
+            <p style="margin:0 0 20px;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8f8b84;">Карточка-объект</p>
+            <div style="width:100%;max-width:380px;background:#ffffff;border:1px solid #e7e5e0;border-radius:26px;padding:22px;box-shadow:0 1px 2px rgba(30,30,30,0.04),0 24px 50px -34px rgba(30,30,30,0.24);">
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:18px;">
+                <span style="display:inline-flex;align-items:center;gap:6px;background:#1e1e1e;color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;"><span style="width:5px;height:5px;border-radius:999px;background:#fa3433;display:inline-block;"></span>Собственник</span>
+                <span style="background:#fa3433;color:#fff;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;">−8%</span>
+              </div>
+              <div style="font-size:32px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1;">9,4 млн ₽</div>
+              <div style="margin-top:6px;font-size:13.5px;font-weight:500;color:#8f8b84;">≈ 247 000 ₽ / м²</div>
+              <div style="margin-top:16px;font-size:16px;font-weight:600;">1-комн · 38 м² · 7/12 эт.</div>
+              <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:#57544f;"><span style="width:18px;height:18px;border-radius:999px;background:#fa3433;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">М</span>Василеостровская · 4 мин</div>
+              <div style="height:1px;background:#e7e5e0;margin:18px 0;"></div>
+              <button style="width:100%;border:0;background:#fa3433;color:#fff;font-size:16px;font-weight:600;padding:15px;border-radius:999px;cursor:pointer;transition:background .2s;" style-hover="background:#d21f1e;">Показать номер · 199 ₽</button>
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 20px;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8f8b84;">Цифра-герой</p>
+            <div style="display:flex;flex-direction:column;gap:18px;max-width:420px;">
+              <div style="background:#1e1e1e;color:#fff;border-radius:28px;padding:34px 30px;">
+                <div style="font-size:clamp(56px,10vw,88px);font-weight:600;letter-spacing:-0.04em;line-height:0.9;"><span data-count-to="80" data-count-suffix="%">80%</span></div>
+                <div style="margin-top:14px;font-size:17px;font-weight:500;color:rgba(255,255,255,0.72);max-width:24ch;">объявлений о продаже — не собственники, а агенты</div>
+              </div>
+              <div style="background:#fa3433;color:#fff;border-radius:28px;padding:34px 30px;">
+                <div style="font-size:clamp(56px,10vw,88px);font-weight:600;letter-spacing:-0.04em;line-height:0.9;">0</div>
+                <div style="margin-top:14px;font-size:17px;font-weight:500;color:rgba(255,255,255,0.86);max-width:24ch;">посредников между тобой и владельцем</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MOTION ===== -->
+    <section id="motion" style="padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);scroll-margin-top:72px;">
+      <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;" data-reveal>
+          <span style="font-size:13px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;">08</span>
+          <h2 style="margin:0;font-size:clamp(28px,4.4vw,50px);font-weight:600;letter-spacing:-0.025em;line-height:1.02;">Движение</h2>
+        </div>
+        <p style="margin:0 0 44px;max-width:52ch;font-size:clamp(16px,1.8vw,19px);font-weight:500;line-height:1.55;color:#57544f;" data-reveal>Каждый блок появляется мягким подъёмом при скролле — то, что ты видишь на этой странице. Быстро, но не резко. Всегда уважает «уменьшить движение» в системе.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;" data-reveal>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;"><div style="font-size:24px;font-weight:600;">0.7 с</div><div style="font-size:14px;font-weight:500;color:#8f8b84;margin-top:4px;">длительность reveal</div></div>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;"><div style="font-size:24px;font-weight:600;letter-spacing:-0.01em;">26px</div><div style="font-size:14px;font-weight:500;color:#8f8b84;margin-top:4px;">подъём снизу</div></div>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;"><div style="font-size:24px;font-weight:600;">80 мс</div><div style="font-size:14px;font-weight:500;color:#8f8b84;margin-top:4px;">шаг стаггера</div></div>
+          <div style="background:#fff;border:1px solid #e7e5e0;border-radius:18px;padding:22px;"><div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;">cubic-bezier</div><div style="font-size:14px;font-weight:500;color:#8f8b84;margin-top:4px;">(.16, 1, .3, 1)</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="border-top:1px solid #e7e5e0;padding:44px 0;">
+    <div style="max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:-0.02em;">Сёрчь<span style="width:7px;height:7px;border-radius:2px;background:#fa3433;display:inline-block;"></span></span>
+      <span style="font-size:13.5px;font-weight:500;color:#8f8b84;">Дизайн-система · v1.0 · <span class="year">2026</span></span>
+    </div>
+  </footer>
+
+  <!-- ===== GRID TOGGLE ===== -->
+  <button id="grid-toggle" style="position:fixed;right:20px;bottom:20px;z-index:90;border:0;background:#1e1e1e;color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;box-shadow:0 10px 30px -10px rgba(30,30,30,0.5);transition:transform .15s;" style-hover="transform:translateY(-2px);">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 1v14M8 1v14M12 1v14"></path></svg><span id="grid-label">Сетка</span>
+  </button>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var i, d;
+  var ovCols = document.getElementById('grid-overlay-cols');
+  for(i=1;i<=12;i++){ d=document.createElement('div'); d.setAttribute('style','flex:1;border-left:1px solid rgba(250,52,51,0.16);border-right:1px solid rgba(250,52,51,0.16);background:rgba(250,52,51,0.035);'); ovCols.appendChild(d); }
+  var demoCols = document.getElementById('grid-cols');
+  for(i=1;i<=12;i++){ d=document.createElement('div'); d.setAttribute('style','flex:1;height:132px;border-radius:10px;background:rgba(250,52,51,0.07);border:1px solid rgba(250,52,51,0.2);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:12px;font-weight:600;color:#fa3433;font-variant-numeric:tabular-nums;'); d.textContent=String(i); demoCols.appendChild(d); }
+
+  var gridOn=false, overlay=document.getElementById('grid-overlay'), lbl=document.getElementById('grid-label');
+  document.getElementById('grid-toggle').addEventListener('click', function(){
+    gridOn=!gridOn; overlay.style.display = gridOn ? 'block' : 'none'; lbl.textContent = gridOn ? 'Сетка вкл' : 'Сетка';
+  });
+
+  /* hover shim (DC style-hover) */
+  document.querySelectorAll('[style-hover]').forEach(function(el){
+    var base = el.getAttribute('style')||'', hov = el.getAttribute('style-hover')||'';
+    el.addEventListener('mouseenter', function(){ el.setAttribute('style', base+';'+hov); });
+    el.addEventListener('mouseleave', function(){ el.setAttribute('style', base); });
+  });
+
+  /* reveal-on-scroll (.7s cubic-bezier(.16,1,.3,1), +26px, stagger via data-reveal-delay) */
+  function revealOnScroll(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if(reduce || !('IntersectionObserver' in window)){ els.forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target, dl = parseInt(el.getAttribute('data-reveal-delay')||'0',10);
+        el.style.transition = 'opacity .7s cubic-bezier(.16,1,.3,1) '+dl+'ms, transform .7s cubic-bezier(.16,1,.3,1) '+dl+'ms';
+        el.style.opacity='1'; el.style.transform='none'; io.unobserve(el);
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect(), inView = r.top < window.innerHeight*0.94 && r.bottom > 0;
+      if(inView){ el.style.opacity='1'; el.style.transform='none'; }
+      else { el.style.opacity='0'; el.style.transform='translateY(26px)'; io.observe(el); }
+    });
+  }
+
+  /* count-up (data-count-to, cubic ease-out 1100ms) */
+  function countUp(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-count-to]'));
+    if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.textContent = el.getAttribute('data-count-to') + (el.getAttribute('data-count-suffix')||''); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target; io.unobserve(el);
+        var to = parseFloat(el.getAttribute('data-count-to')), suf = el.getAttribute('data-count-suffix')||'';
+        if(reduce){ el.textContent = to + suf; return; }
+        var dur=1100, start=performance.now();
+        function step(now){ var p=Math.min(1,(now-start)/dur), v=Math.round(to*(1-Math.pow(1-p,3))); el.textContent=v+suf; if(p<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      });
+    }, { threshold:0.5 });
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.year')).forEach(function(el){ el.textContent = new Date().getFullYear(); });
+  requestAnimationFrame(function(){ revealOnScroll(); countUp(); });
+})();
+</script>
+</body>
+</html>
+
